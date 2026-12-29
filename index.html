@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Tie</title>
+<meta name="description" content="Dream Tie is a cozy ribbon puzzle by Veldenix. Pull the ribbons in the right order, wake sixty sleeping girls and collect their moving cards.">
+<meta property="og:title" content="Dream Tie">
+<meta property="og:description" content="Pull the ribbons. Wake the girls. A cozy puzzle with 400 levels and 60 moving cards.">
+<meta property="og:image" content="https://veldenix.com/DreamTie/img/icon.png">
+<meta name="theme-color" content="#1a0f3c">
+<link rel="icon" href="img/favicon.png">
+<style>
+@font-face { font-family:Figtree; font-weight:900; src:url(img/figtree-black.woff) format("woff"); font-display:swap; }
+@font-face { font-family:Figtree; font-weight:700; src:url(img/figtree-bold.woff) format("woff"); font-display:swap; }
+:root { color-scheme:dark; --night:#1a0f3c; --ink:#2a1540; --paper:#fff6fb; --pink:#ff7fbf; --soft:#d9ccf5; }
+* { box-sizing:border-box; min-width:0; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--night); color:#fff; font:700 17px/1.55 Figtree,system-ui,sans-serif; overflow-x:clip; }
+img { display:block; max-width:100%; }
+a { color:inherit; }
+a:focus-visible, .card:focus-visible { outline:3px solid #fff; outline-offset:4px; border-radius:12px; }
+.band { padding:clamp(40px,6vw,88px) max(5vw,18px); }
+.in { max-width:1120px; margin:auto; }
+h1, h2, p { margin:0; }
+h2 { font-weight:900; font-size:clamp(30px,4.4vw,46px); line-height:1.08; text-wrap:balance; }
+
+.top { position:relative; padding-top:clamp(20px,3vw,40px); background:
+  radial-gradient(60% 55% at 78% 30%, #ff5fb088, transparent 70%), radial-gradient(50% 60% at 60% 90%, #2fb9ff70, transparent 70%),
+  radial-gradient(55% 60% at 10% 70%, #7a3cff90, transparent 70%), linear-gradient(#1a0f3c, #2b1262 60%, #1a0f3c); }
+.top::before { content:""; position:absolute; inset:0; opacity:.9; background-image:
+  radial-gradient(1.6px 1.6px at 20px 30px, #fff, transparent), radial-gradient(1.2px 1.2px at 120px 90px, #ffe3f4, transparent),
+  radial-gradient(1px 1px at 70px 150px, #cfe8ff, transparent), radial-gradient(2px 2px at 190px 170px, #fff, transparent), radial-gradient(1px 1px at 230px 50px, #fff, transparent); background-size:260px 210px; }
+.top .in { position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(20px,4vw,64px); align-items:center; }
+h1 img { width:min(100%,520px); height:auto; margin-left:-10px; }
+.top p { font-size:clamp(18px,1.7vw,21px); max-width:30em; color:#f3eaff; }
+.top .say { text-wrap:balance; font-weight:900; font-size:clamp(26px,3.4vw,38px); line-height:1.12; color:#fff; margin:6px 0 14px; }
+.top .soon { display:inline-block; margin-top:26px; color:var(--ink); font-size:18px; background:var(--paper); color:var(--ink); border:4px solid var(--ink); border-radius:24px; padding:12px 22px; box-shadow:0 5px 0 #d8b9d8; }
+
+.hold { perspective:1100px; display:grid; justify-items:center; gap:16px; padding-top:clamp(20px,3vw,44px); }
+.card { position:relative; width:min(100%,370px); aspect-ratio:.72; border:0; padding:0; background:none; cursor:grab; touch-action:pan-y; transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg)); transition:transform .18s ease-out; }
+.rim, .win, .plate { position:absolute; border:4px solid var(--ink); }
+.rim { inset:0; border-radius:30px; background:conic-gradient(from calc(var(--y,0deg) * 5), #ff6b9d, #ffd84d, #6bff9e, #4de1ff, #9b6bff, #ff6be0, #ff6b9d); }
+.win { inset:16px 16px 92px; border-radius:18px 18px 0 0; background:
+  linear-gradient(calc(100deg + var(--y,0deg) * 2), transparent 20%, #5cf0ff66 34%, transparent 46%, #ff62c766 60%, transparent 74%), radial-gradient(70% 60% at 30% 30%, #5b3bff, transparent), radial-gradient(70% 60% at 80% 80%, #c22bd0, transparent), #1c1258; }
+.plate { inset:auto 16px 16px; height:80px; border-radius:0 0 18px 18px; color:var(--ink); background:linear-gradient(90deg, #c9f7ff, #ffd6f3, #fff3b8, #d3ffd9); display:grid; place-content:center; text-align:center; line-height:1.15; }
+.plate b { font-weight:900; font-size:26px; }
+.card img { position:absolute; height:auto; left:50%; bottom:84px; width:80%; max-width:none; transform:translateX(-50%) translateX(calc(var(--n,0) * 10px)); opacity:0; transition:opacity .16s; filter:drop-shadow(-8px 10px 0 #0a052855); pointer-events:none; }
+.card img.on { opacity:1; }
+.hold small { font-size:15px; color:var(--soft); }
+
+.how { background:var(--paper); color:var(--ink); }
+.how .in { display:grid; grid-template-columns:minmax(0,330px) 1fr; gap:clamp(24px,6vw,90px); align-items:center; }
+.phone { border:6px solid var(--ink); border-radius:34px; width:100%; height:auto; box-shadow:0 10px 0 #e6c8e6; }
+ol { list-style:none; margin:28px 0 0; padding:0; display:grid; gap:20px; }
+li { max-width:34em; }
+li b { display:block; font-weight:900; font-size:22px; line-height:1.25; }
+
+.girls { background:linear-gradient(#1a0f3c,#3a1470); }
+.girls .in > p { max-width:38em; margin:14px 0 34px; color:#f0e6ff; }
+.row { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,2.4vw,32px); }
+.row .phone { box-shadow:0 10px 0 #12082c; }
+.facts { display:flex; flex-wrap:wrap; gap:14px 56px; margin:44px 0 0; }
+.facts div { font-size:17px; color:#f0e6ff; }
+.facts b { display:block; font-weight:900; font-size:clamp(40px,5vw,60px); line-height:1; color:#fff; }
+
+footer { background:#12082c; padding:36px max(5vw,18px) 44px; }
+footer .in { display:flex; flex-wrap:wrap; gap:10px 28px; align-items:center; }
+footer img { border-radius:14px; }
+footer a { padding:10px 0; }
+footer span { color:var(--soft); margin-left:auto; }
+@media (max-width:760px) {
+  .top .in, .how .in { grid-template-columns:1fr; }
+  .how .phone { max-width:300px; margin:auto; }
+  .card { width:min(84vw,340px); }
+  .row { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 calc(-1 * max(5vw,18px)); padding:0 max(5vw,18px) 14px; }
+  .row img { flex:none; width:64vw; max-width:270px; scroll-snap-align:center; }
+  footer span { margin-left:0; width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .card, .card img { transition:none; } }
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="in">
+    <div>
+      <h1><img src="img/name.webp" width="1200" height="520" alt="Dream Tie"></h1>
+      <p class="say">Pull the ribbons. Wake the girls.</p>
+      <p>Sixty girls are asleep, tied up in glittering ribbons. Pull the ribbons away in the right order, and each of them opens her eyes and gives you her moving card.</p>
+      <p class="soon">Coming soon to Android and iPhone</p>
+    </div>
+    <div class="hold">
+      <div class="card" id="card" tabindex="0" role="img" aria-label="Rainbow card of Nagi, the Dolphin Siren. When the card turns she wakes up.">
+        <span class="rim"></span><span class="win"></span>
+        <img src="img/nagi-1.webp" alt="" width="586" height="880">
+        <img src="img/nagi-2.webp" alt="" width="586" height="880" class="on">
+        <img src="img/nagi-3.webp" alt="" width="586" height="880">
+        <span class="plate"><b>Nagi</b>Dolphin Siren</span>
+      </div>
+      <small>Turn her card and she wakes up</small>
+    </div>
+  </div>
+</header>
+
+<section class="band how">
+  <div class="in">
+    <img class="phone" src="img/puzzle.webp" width="540" height="1118" alt="A puzzle in the game: ribbons with arrow tips lie across a board, spools wait above it" loading="lazy">
+    <div>
+      <h2>Every ribbon has a way out</h2>
+      <ol>
+        <li><b>Pull a ribbon</b>It only leaves if nothing lies in front of its tip.</li>
+        <li><b>Fill the spools</b>Three ribbons of one colour fill a spool. The wrong colour has to wait on a hook, and hooks are few.</li>
+        <li><b>Take your time</b>There is no clock and there are no lives. Undo a pull, ask for a hint, or start the level again.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band girls">
+  <div class="in">
+    <h2>Cards that move when you move them</h2>
+    <p>Tilt your phone and the girl on the card wakes up, stretches and laughs. Every girl also has a rainbow card held by three chains, and each short ad you choose to watch breaks one. Cards can be sent to friends as a short video, or as a challenge.</p>
+    <div class="row">
+      <img class="phone" src="img/home.webp" width="540" height="1118" alt="The home page with the next girl's card in chains" loading="lazy">
+      <img class="phone" src="img/card.webp" width="540" height="1118" alt="A rainbow card held in the hand" loading="lazy">
+      <img class="phone" src="img/collection.webp" width="540" height="1118" alt="The collection of cards" loading="lazy">
+    </div>
+    <div class="facts">
+      <div><b>400</b>levels</div><div><b>60</b>girls to wake</div><div><b>5</b>languages: English, Korean, Japanese, Spanish and Portuguese</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <img src="img/favicon.png" width="48" height="48" alt="">
+    <a href="privacy-policy.html">Privacy policy</a>
+    <a href="mailto:vgame@veldenix.com">vgame@veldenix.com</a>
+    <span>&copy; 2026 Veldenix</span>
+  </div>
+</footer>
+<script>
+{
+  const card = document.getElementById('card'), poses = card.querySelectorAll('img');
+  let at = 0;
+  const turn = (x, y = 0) => {
+    at = Math.max(-1, Math.min(1, x));
+    card.style.setProperty('--y', at * 20 + 'deg'); card.style.setProperty('--x', -y * 8 + 'deg'); card.style.setProperty('--n', at);
+    const k = at < -.33 ? 0 : at > .33 ? 2 : 1; poses.forEach((p, i) => p.classList.toggle('on', i === k));
+  };
+  const follow = e => { const r = card.getBoundingClientRect(); turn(((e.clientX - r.left) / r.width - .5) * 2.1, ((e.clientY - r.top) / r.height - .5) * 2); };
+  card.addEventListener('pointermove', follow); card.addEventListener('pointerdown', follow);
+  card.addEventListener('keydown', e => { const d = { ArrowLeft: -.4, ArrowRight: .4 }[e.key]; if (d) { e.preventDefault(); turn(at + d); } });
+  turn(.05);
+}
+</script>
+</body>
+</html>
