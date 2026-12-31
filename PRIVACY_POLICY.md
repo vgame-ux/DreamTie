@@ -1,6 +1,6 @@
 # Dream Tie: Privacy Policy
 
-**Effective date:** 29 December 2026
+**Effective date:** 31 December 2026
 **Developer:** Veldenix
 **Contact:** [vgame@veldenix.com](mailto:vgame@veldenix.com)
 
@@ -18,7 +18,7 @@ This policy explains how the mobile game **Dream Tie** ("the game") handles info
 
 The game saves the following **locally on your device** so you can continue where you left off:
 
-- the levels you have passed, the girls you have woken up and your rainbow cards;
+- the levels you have passed, the girls you have woken up, and your rainbow cards and pets;
 - settings such as sound, music, voices, vibration and language;
 - your ad privacy choices.
 
@@ -30,7 +30,7 @@ On your cards, the picture moves when you tilt the phone. The game reads the mot
 
 The game is supported by ads delivered by **Google AdMob** (the Google Mobile Ads SDK), with **Unity Ads** as a bidding partner and Google's **User Messaging Platform** for consent:
 
-- **Rewarded ads** play only when you choose them: for more hints, for an extra hook, or to break a chain on a rainbow card. You can finish every level without watching one.
+- **Rewarded ads** play only when you choose them: for more hints, for an extra hook, to break a chain on a rainbow card, or to open the card of a pet. The pet is picked at random, and nothing can be bought with money. You can finish every level without watching one.
 - **Full-screen ads** may appear now and then between levels or when you move between pages. They never appear while you are solving a puzzle.
 - A **small banner ad** may appear at the bottom of the menu pages, never on a puzzle.
 
@@ -61,7 +61,7 @@ Depending on your choices and your region, this information may be used to show 
 
 To improve the game, Dream Tie uses **Google Analytics for Firebase**, provided by Google. It collects:
 
-- **game events** we send, such as starting, finishing or getting stuck in a level, using a hint or a hook, waking up a girl, opening a rainbow card, watching an ad for a reward, opening the sharing page or resetting your progress;
+- **game events** we send, such as starting, finishing or getting stuck in a level, using a hint or a hook, waking up a girl, opening a rainbow card or a pet, watching an ad for a reward, opening the sharing page or resetting your progress;
 - **automatic usage data**, such as sessions, first open, app version, device model, operating system version, language and approximate location (country or region, derived from the IP address);
 - an **app instance ID**, a random identifier for this installation of the game (not your name, email or phone number). On Android it may be linked with the Advertising ID as described in section 2 if your ad choices allow it.
 
